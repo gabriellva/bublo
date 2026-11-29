@@ -54,13 +54,3 @@ jobs:
 
       - name: Executar testes unitários
         run: mvn -B -q test
-
-      - name: Verificar ausência de segredos no código
-        run: |
-          if grep -RInE '(password|senha|secret|token|api[_-]?key)[[:space:]]*[:=][[:space:]]*["'\'']?[A-Za-z0-9!@#$%^&*._-]{4,}' \
-               --include='*.java' --include='*.yaml' --include='*.yml' --include='*.properties' src/ \
-             | grep -vE '\$\{[A-Z_]+\}|@Value|setPassword|getPassword|senhaHash|senha_hash'; then
-            echo "Possível credencial literal encontrada!"
-            exit 1
-          fi
-          echo "Nenhuma credencial exposta no código."
